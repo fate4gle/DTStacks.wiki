@@ -1,2 +1,2 @@
-Please find the known description of the framework within this wiki. Over time, this wiki will be further expanded and more conclusive.
+Please find the description of the framework within this wiki. Over time, this wiki will be further expanded and more conclusive.
 If anything crucial is missing, please raise an issue and it will be covered as soon as possible.
