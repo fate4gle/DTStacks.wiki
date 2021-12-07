@@ -7,6 +7,12 @@ While there are some packages available online, I found them unnecessarily compl
 
 However, by having a collection of ready-to-use elements, anyone will be able to integrate any IoT device with their Unity project! 
 
+***
+# Table of Content
+1. [Home](https://github.com/fate4gle/DTStacks/wiki/Home)
+2. [QuickStart Guide](https://github.com/fate4gle/DTStacks/wiki/Quickstart-Guide)
+
+
 # Background
 
 The origin of this framework is the hope to create an easy-to-use tool for home automation/monitoring applications. While this was developed for personal use, it was tested on an industrial setup used as an alternative to [ROS#](https://github.com/siemens/ros-sharp) to establish a communication pipeline to unity-based apps. Mainly for ARVR-research purposes. Since this was a successful trial, it was decided to further integrate it, resulting in an [official dataset](https://data.4tu.nl/articles/software/Framework_for_the_publication_MirrorLabs_creating_similar_learning_environments_for_students_all_over_Europe_for_human-robot_coproduction/14186807) published by the [Technical University of Delft](https://www.tudelft.nl/en/) under the [EIT-MirrorLabs Project](https://www.eitmanufacturing.eu/news-media/activities/mirrorlabs-creating-similar-learning-environment-for-students-all-over-europe-for-human-robot-coproduction/).
