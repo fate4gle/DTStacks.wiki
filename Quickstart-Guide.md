@@ -44,12 +44,17 @@ By clicking on `Generate Message` the new message will be created and stored in 
 
 With a new message, publisher and subscriber, create a new game object in the hierarchy of your scene. (Right-click in your Scene hierarchy and select `Create Empty`.) Once created, click on the `Add Component` button in the inspector and search for your new publisher and add it to your script. Then repeat for the subscriber. 
 
-With both components attached, enter the details of the broker to each and hit the play button! (If you do not have access to an mqtt broker, you can use the mosquitto test broker. Enter `test.mosquitto.org` in the address field.)
+With both components attached, enter the details of the broker to each and hit the play button! (If you do not have access to an mqtt broker, you can use the mosquitto test broker. Enter `test.mosquitto.org` in the address field.) Futhermore, enter a topic! (E.g. DTStacks/test) 
 
 <p align="center">
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/Unity_SubscriberConfiguration.gif" />
 </p>
 
 
+Once you hit play, you will see a message in the console informing you about the MQTT connection attempt. (If successful this will read `MQTT Connected` otherwise `CONNECTION FAILED`.) Now manipulate the integer of your new message at the PUBLISHER component and observe how it will be adapted in the subscriber with only a minor delay! 
 
+Note: If nothing changes, verify that:
+1. You received an `MQTT Connected` notification (if nothing is in the Console, make sure the `Auto Connect` checkbox is enabled)
+2. The topics are identical for subscriber and publisher
+3. The publishers' `is Using Continous Update` checkbox is enabled
 
