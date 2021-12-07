@@ -42,6 +42,14 @@ By clicking on `Generate Message` the new message will be created and stored in 
 
 # Setup of Publisher and Subscriber
 
-With a new message, publisher and subscriber, create a new game object in the hierarchy of your scene. (Right-click in your Scene hierarchy and select `Create Empty`.) Once created, click on the `Add Component` button in the inspector and search for your new publisher and add it to your script. Thenrepeat for the subsciber. 
+With a new message, publisher and subscriber, create a new game object in the hierarchy of your scene. (Right-click in your Scene hierarchy and select `Create Empty`.) Once created, click on the `Add Component` button in the inspector and search for your new publisher and add it to your script. Then repeat for the subscriber. 
+
+With both components attached, enter the details of the broker to each and hit the play button! (If you do not have access to an mqtt broker, you can use the mosquitto test broker. Enter `test.mosquitto.org` in the address field.)
+
+<p align="center">
+  <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/Unity_SubscriberConfiguration.gif" />
+</p>
+
+
 
 
