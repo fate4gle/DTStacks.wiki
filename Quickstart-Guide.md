@@ -31,9 +31,16 @@ To get started, click on the new tab `DTStacks`, navigate to `Create`, and click
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/DTStack_Message.gif" />
 </p>
 
-This will open a new editor window where a new message can be configured, do this to your liking.
+This will open a new editor window where a new message can be configured, do this to your liking. (As a test, simply use a integer.) By default, the `message generator` will only create a new message (as a new C# class), if a dedicated publisher and/or subscriber is desired, enable the checkbox at the bottom of the editor window. These publishers and subscribers will be named after the name of your message (e.g. `<YourMessageName>Publisher`).
+
 <p align="center">
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/DTStack_MessageCreation.gif" />
 </p>
+
+By clicking on `Generate Message` the new message will be created and stored in the `DTStacks>DataType>Generic>Custom` directory. (If publisher and subscriber are enabled, these will be located under `DTStacks>UnityComponents>Generic>Publisher>Custom` and `DTStacks>UnityComponents>Generic>Subscriber>Custom`)
+
+# Setup of Publisher and Subscriber
+
+With a new message, publisher and subscriber, create a new game object in the hierarchy of your scene. (Right-click in your Scene hierarchy and select `Create Empty`.) Once created, click on the `Add Component` button in the inspector and search for your new publisher and add it to your script. Thenrepeat for the subsciber. 
 
 
