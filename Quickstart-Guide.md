@@ -53,8 +53,8 @@ With both components attached, enter the details of the broker to each and hit t
 
 Once you hit play, you will see a message in the console informing you about the MQTT connection attempt. (If successful this will read `MQTT Connected` otherwise `CONNECTION FAILED`.) Now manipulate the integer of your new message at the PUBLISHER component and observe how it will be adapted in the subscriber with only a minor delay! 
 
-_Note: If nothing changes, verify that:
-1. You received an `MQTT Connected` notification (if nothing is in the Console, make sure the `Auto Connect` checkbox is enabled)
-2. The topics are identical for subscriber and publisher
-3. The publishers' `is Using Continous Update` checkbox is enabled_
+_Note: If nothing changes, verify that:_
+1. _You received an `MQTT Connected` notification (if nothing is in the Console, make sure the `Auto Connect` checkbox is enabled)_
+2. _The topics are identical for subscriber and publisher_
+3. _The publishers' `is Using Continous Update` checkbox is enabled_
 
