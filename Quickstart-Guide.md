@@ -32,7 +32,7 @@ To get started, click on the new tab `DTStacks`, navigate to `Create`, and click
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/DTStack_Message.gif" />
 </p>
 
-This will open a new editor window where a new message can be configured, do this to your liking. (As a test, simply use a integer.) By default, the `message generator` will only create a new message (as a new C# class), if a dedicated publisher and/or subscriber is desired, enable the checkbox at the bottom of the editor window. These publishers and subscribers will be named after the name of your message (e.g. `<YourMessageName>Publisher`).
+This will open a new editor window where a new message can be configured, do this to your liking. (As a test, simply use an integer.) By default, the `message generator` will only create a new message (as a new C# class), if a dedicated publisher and/or subscriber is desired, enable the checkbox at the bottom of the editor window. These publishers and subscribers will be named after the name of your message (e.g. `<YourMessageName>Publisher`).
 
 <p align="center">
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/DTStack_MessageCreation.gif" />
