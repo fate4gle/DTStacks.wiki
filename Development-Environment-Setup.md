@@ -2,8 +2,8 @@
 <p align="center">
   <img src="https://store-speedtree-com.exactdn.com/site-assets/uploads/Unity-Logo-White.png?strip=all&lossy=1&quality=73&resize=1200%2C720&ssl=1" width="400" height="200"  />
   <img src="https://www.wizcase.com/wp-content/uploads/2021/05/visual-studio-logo.jpeg" width="400" height="200"  />
-
 </p>
+
 # Unity
 
 First of all download and install Unity. It is recommendable to download [Unity Hub](https://unity3d.com/get-unity/download), once downloaded, simply open it and click on the left side on Installs. The window will look similar to this:
@@ -33,5 +33,8 @@ While installing Visual Studio, you are requested to select modules to be instal
   <img src="https://pbs.twimg.com/media/CxkWwAyUcAEDVte.jpg"   />
 </p>
 
+With this, the Environment should be fully operational!
+
+More information on how to set up Unity and Visual Studio can be found on [Unity learn](https://docs.unity3d.com/Manual/GettingStartedInstallingHub.html), the [Visual Studio Documentation](https://visualstudio.microsoft.com/vs/unity-tools/) and in an older video of [Brackeys](https://www.youtube.com/watch?v=2PVPz8Pnnrw)
 
 
