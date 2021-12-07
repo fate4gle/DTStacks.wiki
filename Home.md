@@ -9,7 +9,9 @@ However, by having a collection of ready-to-use elements, anyone will be able to
 
 # Background
 
-The origin of this framework is the hope to create an easy-to-use tool for home automation/monitoring applications. While this was developed for personal use, it was tested on an industrial setup used as an alternative to [ROS#](https://github.com/siemens/ros-sharp) to establish a communication pipeline to unity-based apps. Mainly for ARVR-research purposes. Since this was a successful trial, it was decided to further integrate it, resulting in an official dataset published by the [Technical University of Delft](https://www.tudelft.nl/en/) under the [EIT-MirrorLabs Project](https://www.eitmanufacturing.eu/news-media/activities/mirrorlabs-creating-similar-learning-environment-for-students-all-over-europe-for-human-robot-coproduction/).
+The origin of this framework is the hope to create an easy-to-use tool for home automation/monitoring applications. While this was developed for personal use, it was tested on an industrial setup used as an alternative to [ROS#](https://github.com/siemens/ros-sharp) to establish a communication pipeline to unity-based apps. Mainly for ARVR-research purposes. Since this was a successful trial, it was decided to further integrate it, resulting in an [official dataset](https://data.4tu.nl/articles/software/Framework_for_the_publication_MirrorLabs_creating_similar_learning_environments_for_students_all_over_Europe_for_human-robot_coproduction/14186807) published by the [Technical University of Delft](https://www.tudelft.nl/en/) under the [EIT-MirrorLabs Project](https://www.eitmanufacturing.eu/news-media/activities/mirrorlabs-creating-similar-learning-environment-for-students-all-over-europe-for-human-robot-coproduction/).
+
+Below is an example of the achieved synchronization between a UR-10 Manipulator and a hologram projected using a Microsoft HoloLens.
 
 <p align="center">
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/v1.2.1f2/RM_Graphics/ML_Robot_Mirror.gif" />
