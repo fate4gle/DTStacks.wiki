@@ -19,7 +19,7 @@ You can choose to download DTStacks in multiple ways. Either by cloning the repo
 
 * <a id="raw-url" href="https://github.com/fate4gle/DTStacks/archive/refs/tags/V1.0.zip">Complete DTStacks</a> , including all available extensions.
 
-Note: This list will be extended with separate modules, once dedicated packages for specific use cases are released. (E.g. an extension for ROS, home automation, etc).
+_Note: This list will be extended with separate modules, once dedicated packages for specific use cases are released. (E.g. an extension for ROS, home automation, etc)._
 
 Once downloaded, unpack the zip file and simply drag the DTStacks folder in your Unity project folder. Unity will automatically take care of importing all files accordingly. Once the import is completed, DTStacks is ready to be used.
 
@@ -53,8 +53,8 @@ With both components attached, enter the details of the broker to each and hit t
 
 Once you hit play, you will see a message in the console informing you about the MQTT connection attempt. (If successful this will read `MQTT Connected` otherwise `CONNECTION FAILED`.) Now manipulate the integer of your new message at the PUBLISHER component and observe how it will be adapted in the subscriber with only a minor delay! 
 
-Note: If nothing changes, verify that:
-1. You received an `MQTT Connected` notification (if nothing is in the Console, make sure the `Auto Connect` checkbox is enabled)
-2. The topics are identical for subscriber and publisher
-3. The publishers' `is Using Continous Update` checkbox is enabled
+_Note: If nothing changes, verify that:_
+_1. You received an `MQTT Connected` notification (if nothing is in the Console, make sure the `Auto Connect` checkbox is enabled)_
+_2. The topics are identical for subscriber and publisher_
+_3. The publishers' `is Using Continous Update` checkbox is enabled_
 
