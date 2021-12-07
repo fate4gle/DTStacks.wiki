@@ -1,7 +1,7 @@
 # Prerequisits 
 * Unity 2018.1 (or later)
 * Visual Studio 2017 (or later) with "Game development with Unity" workload
-(* Access to an MQTT Broker)
+* Access to an MQTT Broker
 
 For more information regarding setting up the development environment, please visit the [Development Environment Setup](https://github.com/fate4gle/DTStacks/wiki/Development-Environment-Setup) wiki page.
 
