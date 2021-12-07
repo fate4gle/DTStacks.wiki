@@ -16,7 +16,17 @@ Choose your desired project setup and click on `Create` to instruct unity to cre
 
 You can choose to download DTStacks in multiple ways. Either by cloning the repository, download the repo as a complete .zip file or simply download the packages you desire by licking on it in the list below:
 
-* <a id="raw-url" href="https://github.com/fate4gle/DTStacks/archive/refs/tags/V1.0.zip">Complete DTStacks</a>
+* <a id="raw-url" href="https://github.com/fate4gle/DTStacks/archive/refs/tags/V1.0.zip">Complete DTStacks</a> , including all available extensions.
 
-Note: This list will be extended with separate modules, once dedicated packages for specific use cases are released. (E.g. an extension for ROS, home-automation, etc).
+Note: This list will be extended with separate modules, once dedicated packages for specific use cases are released. (E.g. an extension for ROS, home automation, etc).
 
+Once downloaded, unpack the zip file and simply drag the DTStacks folder in your Unity-project folder. Unity will automatically take care of importing all files accordingly. Once the import is completed, DTStacks is ready to be used.
+
+# Create a communication pipeline
+To simplify and speed up development efforts, DTStacks includes a message generator that allows a user to construct new messages, publishers, and subscribers using a simple interface. With only a couple of clicks, a new communication pipeline can be created!
+
+To get started, click on the new tab `DTStacks`, navigate to `Create` and click on `Message`. 
+
+<p align="center">
+  <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/DTStack_Message.gif" />
+</p>
