@@ -6,9 +6,12 @@
 </p>
 
 
-# Download Unity Hub
+## Download Unity Hub
 First of all download and install Unity. It is recommendable to download [Unity Hub](https://unity3d.com/get-unity/download) and install the Unity version of choice via Unity Hub. Usually, the latest LTS build is recommended. However, any version from Unity2018.1 and newer is compatible.
 
-# Download Visual Studio
+## Download Visual Studio
 
 While Unity is being installed, download and install [Visual Studio](https://visualstudio.microsoft.com/downloads/), all versions are sufficient, please check which one is suits your purposes best.
+
+While installing Visual Studio, you are requested to select modules to be installed alongside the core of Visual Studio. Make sure to check the "Game development with Unity" module!
+
