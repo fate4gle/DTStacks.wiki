@@ -7,12 +7,22 @@
 
 
 ## Download Unity Hub
-First of all download and install Unity. It is recommendable to download [Unity Hub](https://unity3d.com/get-unity/download) and install the Unity version of choice via Unity Hub. Usually, the latest LTS build is recommended. However, any version from Unity2018.1 and newer is compatible.
+First of all download and install Unity. It is recommendable to download [Unity Hub](https://unity3d.com/get-unity/download), once downloaded, simply open it and click on the left side on Installs. The window will look similar to this:
 
 <p align="center">
   <img src="https://docs.unity3d.com/uploads/Main/gs_hub_installs_screen.png"   />
 </p>
 
+## Add a Unity Installation
+Install the Unity version of choice via Unity Hub by clicking on the `Add` button on the top right of the Install window. Usually, the latest LTS build is recommended. Simply add the extensions for the platforms you intend to work with. This can also be adjusted at a later stage.
+
+<p align="center">
+  <img src="https://docs.unity3d.com/uploads/Main/gs_choose_components.png"  scale="0.5" />
+</p>
+
+
+
+However, any version from Unity2018.1 and newer is compatible.
 
 ## Download Visual Studio
 
