@@ -17,6 +17,8 @@ Below is an example of the achieved synchronization between a UR-10 Manipulator 
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/v1.2.1f2/RM_Graphics/ML_Robot_Mirror.gif" />
 </p>
 
+Due to these industrial efforts, an elaborate stack of the most common message types of ROS is included in the base framework. Furthermore, the 3-stage data-flow was implemented, to simplify the switching between different communication modules without having to adapt the entire scene in Unity.
+
 
 # Data-Flow
 
