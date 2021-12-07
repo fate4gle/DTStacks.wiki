@@ -1,4 +1,4 @@
-# Introduction
+# Introdution
 
 Over time, the official documentation for this framework will be available here. 
 
@@ -10,7 +10,10 @@ However, by having a collection of ready-to-use elements, anyone will be able to
 ***
 # Table of Content
 1. [Home](https://github.com/fate4gle/DTStacks/wiki/Home)
+2. [Development Environment Setup](https://github.com/fate4gle/DTStacks/wiki/Development-Environment-Setup)
 2. [QuickStart Guide](https://github.com/fate4gle/DTStacks/wiki/Quickstart-Guide)
+2.1
+
 
 
 # Background
@@ -23,11 +26,8 @@ Below is an example of the achieved synchronization between a UR-10 Manipulator 
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/v1.2.1f2/RM_Graphics/ML_Robot_Mirror.gif" />
 </p>
 
-Due to these industrial efforts, an elaborate stack of the most common message types of ROS is included in the base framework. Furthermore, the 3-stage data-flow was implemented, to simplify the switching between different communication modules without having to adapt the entire scene in Unity.
+Due to these industrial efforts, an elaborate stack of the most common message types of ROS is included in the base framework. Furthermore, the 3-stage data flow was implemented, to simplify the switching between different communication modules without having to adapt the entire scene in Unity.
 
 
-# Data-Flow
-
- 
 
 
