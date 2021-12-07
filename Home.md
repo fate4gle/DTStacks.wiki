@@ -11,8 +11,8 @@ However, by having a collection of ready-to-use elements, anyone will be able to
 # Table of Content
 1. [Home](https://github.com/fate4gle/DTStacks/wiki/Home)
 2. [Development Environment Setup](https://github.com/fate4gle/DTStacks/wiki/Development-Environment-Setup)
-2. [QuickStart Guide](https://github.com/fate4gle/DTStacks/wiki/Quickstart-Guide)
-2.1
+3. [QuickStart Guide](https://github.com/fate4gle/DTStacks/wiki/Quickstart-Guide)
+
 
 
 
