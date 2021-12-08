@@ -21,7 +21,7 @@ More information regarding the individual steps are provided below
 For example, we create a new sample `Message` including a publisher and subscriber for it:
 
 <p align="center">
-  <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/Unity_Message.gif" />
+  <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/DTStack_Message.gif" />
 </p>
 
 <p align="center">
