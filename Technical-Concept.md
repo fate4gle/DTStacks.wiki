@@ -18,7 +18,13 @@ More information regarding the individual steps are provided below
 
 ## Data Entry and message overrides
 
+For example, we create a new sample `Message` including a publisher and subscriber for it:
 
+
+
+
+
+The resultant `Subscriber` which will be created will look like this:
 
 
 ```C#
@@ -28,21 +34,20 @@ using System.Collections;
 using DTStacks.UnityComponents.Communication.MQTT;
 using DTStacks.DataType.Generic.Custom;
 
-
-namespace DTStacks.UnityComponents.Generic.Publisher.Custom
+namespace DTStacks.UnityComponents.Generic.Subscriber.Custom
 {
-    public class SomeMessagePublisher : DTS_MQTTPubilsher
+    public class SomeMessageSubscriber : DTS_MQTTSubscriber   // Derived from the DTS_MQTTSubscriber 
     {
-        public SomeMessage Msg;
-        public string GetData()
+        public SomeMessage Msg;                               // The new message
+
+        public void FeedData(string s)                        // Feeds the data into the message
         {
-            return Msg.CreateJSONFromData();
+            Msg.FeedDataFromJSON(s);
         }
 
-        public override void InitPublishing()
+        public override void ProcessMessage(string msg)        // The void which will be called when a new data package was received
         {
-            base.InitPublishing();
-            PublishMsg(GetData());
+            FeedData(msg);
         }
 
         // Use this for extras during initialization
@@ -58,10 +63,44 @@ namespace DTStacks.UnityComponents.Generic.Publisher.Custom
         }
     }
 }
-
-
 ```
 
+As a new user, we do not have to care about what is going on under the hood, but essentially, the new data package is pre-processed and forwarded to the 
+void `ProcessMessage(string msg)`. From here, the data is simply forwarded to the `FeedData(string msg)` void, which feeds the data to the actual message `C# class`. 
+
+Next, within the message, the `FeedDataFromJSON(string msg)` is triggered within the actual Message class:
+
+```C#
+using System;                                           
+using UnityEngine;
+using DTStacks.DataType.Templates;                  //Provides the message template
+using DTStacks.DataType.Generic.Geometry;
+
+// Automatically includes all DTStacks namespaces to prevent errors.
+using DTStacks.DataType.Generic.Helpers;
+using DTStacks.DataType.Generic.Math;
+using DTStacks.DataType.Generic.Navigation;
+
+// Automatically includes all ROS namesapces, since it was enabled in the message-creator window
+using DTStacks.DataType.ROS.Messages.std_msgs;
+using DTStacks.DataType.ROS.Messages.nav_msgs;
+using DTStacks.DataType.ROS.Messages.geometry_msgs;
+using DTStacks.DataType.ROS.Messages.sensor_msgs;
+
+namespace DTStacks.DataType.Generic.Custom
+{
+    [Serializable]
+    public class SomeMessage : Message
+    {
+
+        public string myString;
+        public float myFloat;
+
+
+        public SomeMessage() { }
+    }
+}
+```
 
  
 
