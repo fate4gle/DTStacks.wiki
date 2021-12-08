@@ -20,15 +20,18 @@ More information regarding the individual steps are provided below
 
 For example, we create a new sample `Message` including a publisher and subscriber for it:
 
+<p align="center">
+  <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/Unity_MessageGenerator.gif" />
+</p>
 
+<p align="center">
+  <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/Unity_MessageGenerator.gif" />
+</p>
 
 
 ### Subsciber
 The resultant `Subscriber` which will be created will look like this:
 
-<p align="center">
-  <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/Unity_MessageGenerator.gif" />
-</p>
 
 
 ```C#
