@@ -1,0 +1,3 @@
+`Digital Twins` or `Cyber-Physical systems` require a variety of different input methods. MQTT is just one of them. Hence, this framework is designed to enable an easy/quick switch between different communication methods. (E.g. Changing between `MQTT`, `Serial`, `ROS#` or plain `UDP datagrams`) 
+
+In an ideal situation, only the communication module should be exchanged, while the data pipeline itself remains identical within unity.  
