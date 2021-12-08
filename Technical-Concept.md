@@ -23,7 +23,7 @@ For example, we create a new sample `Message` including a publisher and subscrib
 
 
 
-
+### Subsciber
 The resultant `Subscriber` which will be created will look like this:
 
 
@@ -68,6 +68,7 @@ namespace DTStacks.UnityComponents.Generic.Subscriber.Custom
 As a new user, we do not have to care about what is going on under the hood, but essentially, the new data package is pre-processed and forwarded to the 
 void `ProcessMessage(string msg)`. From here, the data is simply forwarded to the `FeedData(string msg)` void, which feeds the data to the actual message `C# class`. 
 
+### Message
 Next, within the message, the `FeedDataFromJSON(string msg)` is triggered within the actual Message class:
 
 ```C#
