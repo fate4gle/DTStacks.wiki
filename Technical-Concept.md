@@ -133,4 +133,9 @@ namespace DTStacks.DataType.Templates
 }
 ```
 
+The base `Message` class only has two dedicated functions, Overriding itself with a JSON-String and creating a JSON-String from itself. This functionality is copied to our custom message since it is derived from the base class. 
+
+### JSON Overrides
+
+
 
