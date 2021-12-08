@@ -29,7 +29,7 @@ For example, we create a new sample `Message` including a publisher and subscrib
 </p>
 
 
-### Subsciber
+### Subscriber
 The resultant `Subscriber` which will be created will look like this:
 
 
