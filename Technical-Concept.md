@@ -98,12 +98,12 @@ using DTStacks.DataType.ROS.Messages.sensor_msgs;
 namespace DTStacks.DataType.Generic.Custom
 {
     [Serializable]
-    public class SomeMessage : Message
+    public class SomeMessage : Message           // New custom message class is derived from the base message class
     {
-        public string myString;
-        public float myFloat;
+        public string myString;                  // The created string
+        public float myFloat;                    // The created float
 
-        public SomeMessage() { }
+        public SomeMessage() { }                 // Constructor of the message
     }
 }
 ```
@@ -144,5 +144,138 @@ The base `Message` class only has two dedicated functions, Overriding itself wit
 
 ### JSON Overrides
 
+A [JavaScript-Object Notation](https://www.json.org/json-en.html) or short JSON is a standardized way of transferring information using a string. It is easy to read by humans while it remains easy to parse/"understand" by a computer. As an example, our created message would look like this when being sent/received:
 
+```yaml
+{
+  "myString": "Hello DTStacks World",
+  "myFloat": 2021
+}
+```
+
+Since, JSONs are a powerful tool, for the most commonly used languages, a library is available to interpret the information received. Unity has an inbuild [JSONUtility](https://docs.unity3d.com/ScriptReference/JsonUtility.html) which handles this parsing and encoding of JSON strings. In essence, when asked to interpret a JSON object, this `parser` checks the class (in this case the custom message) for any coinciding objects and tries to override their properties accordingly. This also works if the object itself consists of multiple objects. E.g. if our message looks like this:
+
+```C#
+public class SomeMessage : Message
+{
+     public string[] myStrings;
+     public float myFloat;
+     public ClusterObject clusterObject;
+
+     public SomeMessage() { }
+}
+```
+
+With the clusterobject defined as:
+
+```C#
+public class ClusterObject
+{
+     public string oneString;
+     public string anotherString;
+
+     public float oneFloat;
+     public float anotherFloat;
+}
+```
+
+Our resultant JSON string could look like this:
+
+```yaml
+{
+  "myStrings": [
+    "Hello",
+    "DTStacks",
+    "World"
+  ],
+  "myFloat": 20.209999084472656,
+  "clusterObject": {
+    "oneString": "Hello",
+    "anotherString": "Again",
+    "oneFloat": 20.209999084472656,
+    "anotherFloat": 1337
+  }
+}
+```
+Once the subscriber receives this JSON and overrides the objects in the message, the values are available in Unity just as usual. E.g. the Inspector displays them as expected.
+
+<p align="center">
+  <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/SampleMessageInInspector.PNG" />
+</p>
+
+## Processing the Message
+***
+
+With the message class being overwritten with the new information, this message object is forwarded to a handler. As described at the beginning of this page, the handler's function is simply to distribute the information to where it is needed (or from where to get it, if it shall be published). Primarily, to reduce the efforts of implementing/changing the desired communication method.
+In some cases (e.g. a simple `bool`) it might be unnecessary but for others (e.g. a manipulator joint positions) this is very handy. The `DemoScene` of DTStacks uses this principle. Where within the message the name and position (among other information) of all joints are transferred in a single JSON. 
+
+To keep it simple, here is the relevant part of this JSON:
+
+```yaml
+"name": [
+    "shoulder_link",
+    "upper_arm_link",
+    "forearm_link",
+    "wrist_1_link",
+    "wrist_2_link",
+    "wrist_3_link"
+  ],
+  "position": [
+    0,
+    -0.3385932445526123,
+    0,
+    0,
+    0,
+    0
+  ],
+```
+
+In this case, we can observe how the "upper_arm_link" object has a position value of "-0.3385..." while all other links remain at position = 0. The designed handler (in this case a `JointStateHandler`) simply forwards to (or reads these values from) the subsequent Writer/Reader module (in this case a `JointStateController`). 
+
+```C#
+namespace DTStacks.UnityComponents.ROS.Helpers
+{
+    public class JointStateHandler : MonoBehaviour
+    {
+        [Tooltip("The latets jointStateMsg")]
+        public JointStateMsg jointStateMsg;
+
+        [Tooltip("List of all joint state controllers found within the object tree below the robot parent.")]
+        public JointStateController[] jointStateControllers;
+
+        private void Start()
+        {
+            jointStateMsg.SetNumberOfJoints(jointStateControllers.Length);
+            for (int i = 0; i < jointStateControllers.Length; i++)
+            {
+                jointStateMsg.name[i] = jointStateControllers[i].name;
+            }
+        }
+
+        public JointStateMsg GetJointStateMsg()
+        {
+            for (int i = 0; i < jointStateControllers.Length; i++)
+            {
+                jointStateMsg.name[i] = jointStateControllers[i].name;
+                jointStateMsg.position[i] = jointStateControllers[i].GetJointState();
+            }
+            return jointStateMsg;
+        }
+
+        /// <summary>
+        /// Initiates all JointStateControllers to update their joint angle based on the JointStateMessage. Indicate if it is a ROS-Message.
+        /// </summary>
+        /// <param name="jsc">List of <c>JointStateControllers</c></param>
+        /// <param name="jsm">The <c>JointStateMessage</c> with updated paramters</param>
+        /// <param name="ros">Bool indicating if it is a ros-message and additional steps have to be taken.</param>
+        public void UpdateJointStates(JointStateController[] jsc, JointStateMsg jsm, bool ros)
+        {
+            for (int i = 0; i < jsc.Length; i++)
+            {
+                jsc[i].UpdateJoint(i, jsm, ros);
+            }
+        }
+    }
+}
+```
 
