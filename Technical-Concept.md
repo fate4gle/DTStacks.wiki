@@ -7,7 +7,7 @@ In an ideal situation, only the communication module needs to be exchanged, whil
 Centered around the aforementioned philosophy, the 3-Stage pipeline is used (`DATA-> Subsciber -> Handler -> Writer(s)`): 
 
 <p align="center">
-  <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/main/RM_Graphics/DTStacksSubscriber.jpg" />
+  <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/DTStacksSubscriber.jpg" />
 </p>
  
 In essence, the data entry/exit point is three stages away from the actuator. Looking at the figure above, this means our data enters via the subscriber module, which is only designed to establish the connection to the MQTT broker, receive new messages, serialize it to a predefined message (`FeedData()` to a `C# class`) and forward this message (`C# class`) to a handler. 
@@ -278,4 +278,89 @@ namespace DTStacks.UnityComponents.ROS.Helpers
     }
 }
 ```
+Since the handlers and reader/writer modules are highly dependent on their actual purpose, these have to be created individually. However, these are supposed to be simple forwarding and writing tools. Looking at this  `JointStateHander`, it only forwards information or gathers them. For which the references Reader/Writer modules (`JointStateControllers`) have a dedicated function as well:
 
+```C#
+namespace DTStacks.UnityComponents.ROS.Helpers
+{
+    [RequireComponent(typeof(UnityEngine.HingeJoint))]
+    public class JointStateController : MonoBehaviour
+    {
+        #region Variables
+        [...]
+        #endregion
+        
+        /// <summary>
+        /// Get the <c>UnityEngine.HingeJoint</c> at the start of the program 
+        /// </summary>
+        private void Start()
+        {
+            joint = this.GetComponent<HingeJoint>();
+        }
+
+        /// <summary>
+        /// Update the joint state at which the <c>JointStateController</c> is attached based on the index
+        /// </summary>
+        /// <param name="index">Hierachical position of the joint</param>
+        /// <param name="msg"><c>JointStateMsg</c> containing the information</param>
+        /// <param name="isConvertingNecessary"> Indicate if a conversion from left to right-handed coordinate system is necessary</param>
+        public void UpdateJoint(int index, JointStateMsg msg, bool isConvertingNecessary)
+        {            
+            name = msg.name[index];
+            this.isConvertingNecessary = isConvertingNecessary;
+            //angle = UnWrapAngle(msg.position[index]);
+            angle = Mathf.Rad2Deg *msg.position[index];            
+            velocity = msg.velocity[index];
+            effort = msg.effort[index];            
+            targetState = (angle + angleOffset);
+        }
+
+        /// <summary>
+        /// Get the current JointState based on the joint.angle and the angular Offset
+        /// </summary>
+        /// <returns> Returns the current JointState in radians</returns>
+        public float GetJointState()
+        {
+            angle = -(joint.angle + angleOffset) * Mathf.Deg2Rad;
+            return angle;
+            //return WrapAngle(angle);
+        }
+
+        public void Update()
+        {
+            if (!isPublishing)
+            {
+                MoveJoint();
+            }
+        }
+
+        /// <summary>
+        /// Moves the joint by lerping from the current position to target position based on the interpolation speed
+        /// </summary>
+        private void MoveJoint()
+        {
+            Vector3 angleV;
+            angleV = joint.axis * (targetState);
+
+            if (isConvertingNecessary)
+            {
+                angleV = angleV.ROS2Unity();
+            }
+
+            Quaternion rot = Quaternion.Lerp(this.transform.localRotation, Quaternion.Euler(-angleV), interpolationSpeed);
+            this.transform.localRotation = rot;            
+        }
+
+        /// <summary>
+        /// Get the current JointState based on the joint.angle and the angular Offset
+        /// </summary>
+        /// <returns> Returns the current JointState in degrees</returns>
+        public float GetJointStateInDegree()
+        {
+            angle = -(joint.angle + angleOffset);
+            return angle;
+        }
+    }
+}
+
+```
