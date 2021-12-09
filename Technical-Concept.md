@@ -30,7 +30,9 @@ For example, we create a new sample `Message` including a publisher and subscrib
 
 
 ### Clients (e.g. Subscriber)
+
 _Note: Anything publishing or subscribing to an `MQTT Broker` is referred to as a client. In the following, a subscriber will be used to explain the concept of the `Digital Twinning Stacks`._
+
 The resultant `Subscriber` which will be created will look like this:
 
 
