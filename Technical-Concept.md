@@ -308,7 +308,6 @@ namespace DTStacks.UnityComponents.ROS.Helpers
         {            
             name = msg.name[index];
             this.isConvertingNecessary = isConvertingNecessary;
-            //angle = UnWrapAngle(msg.position[index]);
             angle = Mathf.Rad2Deg *msg.position[index];            
             velocity = msg.velocity[index];
             effort = msg.effort[index];            
@@ -325,7 +324,7 @@ namespace DTStacks.UnityComponents.ROS.Helpers
             return angle;
             //return WrapAngle(angle);
         }
-
+        
         public void Update()
         {
             if (!isPublishing)
