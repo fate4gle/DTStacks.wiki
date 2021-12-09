@@ -4,7 +4,7 @@ If anything crucial is missing, please raise an issue and it will be covered as 
 # Content 
 1. [Home](https://github.com/fate4gle/DTStacks/wiki)
    1. [Introduction](https://github.com/fate4gle/DTStacks/wiki#introduction)
-   2. [Introduction](https://github.com/fate4gle/DTStacks/wiki#background)
+   2. [Background](https://github.com/fate4gle/DTStacks/wiki#background)
 2. [Development Environment Setup](https://github.com/fate4gle/DTStacks/wiki/Development-Environment-Setup)
    1. [Unity](https://github.com/fate4gle/DTStacks/wiki/Development-Environment-Setup#unity)
       1. [Add Unity Install](https://github.com/fate4gle/DTStacks/wiki/Development-Environment-Setup#add-a-unity-installation)
@@ -15,5 +15,8 @@ If anything crucial is missing, please raise an issue and it will be covered as 
    3. [Including DTStacks](https://github.com/fate4gle/DTStacks/wiki/Quickstart-Guide#including-dtstacks)
    4. [Create a Communicaiton Pipeline](https://github.com/fate4gle/DTStacks/wiki/Quickstart-Guide#create-a-communication-pipeline)
    5. [Setup of Publisher and  Subscriber](https://github.com/fate4gle/DTStacks/wiki/Quickstart-Guide#setup-of-publisher-and-subscriber)
+4. [Technical Concept](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept)
+   1. [3-Stage-Pipeline](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept#3-stage-pipeline)
+   2. [Data-Entry and Message Overwrites](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept#data-entry-and-message-overwrites)
 
 
