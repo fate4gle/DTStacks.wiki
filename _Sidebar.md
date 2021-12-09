@@ -18,5 +18,8 @@ If anything crucial is missing, please raise an issue and it will be covered as 
 4. [Technical Concept](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept)
    1. [3-Stage-Pipeline](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept#3-stage-pipeline)
    2. [Data-Entry and Message Overwrites](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept#data-entry-and-message-overwrites)
+   3. [Clients (e.g. Subscriber)](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept#clients-eg-subscriber)
+   4. [Message](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept#message)
+   5. [JSON Overwrites](https://github.com/fate4gle/DTStacks/wiki/Technical-Concept#json-overwrites)
 
 
