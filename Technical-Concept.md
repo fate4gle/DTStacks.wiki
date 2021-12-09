@@ -145,7 +145,7 @@ namespace DTStacks.DataType.Templates
 
 The base `Message` class only has two dedicated functions, Overriding itself with a JSON-String and creating a JSON-String from itself. This functionality is copied to our custom message since it is derived from the base class. 
 
-### JSON Overrides
+### JSON Overwrites
 
 A [JavaScript-Object Notation](https://www.json.org/json-en.html) or short JSON is a standardized way of transferring information using a string. It is easy to read by humans while it remains easy to parse/"understand" by a computer. As an example, our created message would look like this when being sent/received:
 
@@ -156,7 +156,7 @@ A [JavaScript-Object Notation](https://www.json.org/json-en.html) or short JSON 
 }
 ```
 
-Since, JSONs are a powerful tool, for the most commonly used languages, a library is available to interpret the information received. Unity has an inbuild [JSONUtility](https://docs.unity3d.com/ScriptReference/JsonUtility.html) which handles this parsing and encoding of JSON strings. In essence, when asked to interpret a JSON object, this `parser` checks the class (in this case the custom message) for any coinciding objects and tries to override their properties accordingly. This also works if the object itself consists of multiple objects. E.g. if our message looks like this:
+Since, JSONs are a powerful tool, for the most commonly used languages, a library is available to interpret the information received. Unity has an inbuild [JSONUtility](https://docs.unity3d.com/ScriptReference/JsonUtility.html) which handles this parsing and encoding of JSON strings. In essence, when asked to interpret a JSON object, this `parser` checks the class (in this case the custom message) for any coinciding objects and tries to overwrite their properties accordingly. This also works if the object itself consists of multiple objects. E.g. if our message looks like this:
 
 ```C#
 public class SomeMessage : Message
@@ -200,7 +200,7 @@ Our resultant JSON string could look like this:
   }
 }
 ```
-Once the subscriber receives this JSON and overrides the objects in the message, the values are available in Unity just as usual. E.g. the Inspector displays them as expected.
+Once the subscriber receives this JSON and overwrites the objects in the message, the values are available in Unity just as usual. E.g. the Inspector displays them as expected.
 
 <p align="center">
   <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/SampleMessageInInspector.PNG" />
