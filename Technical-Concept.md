@@ -278,6 +278,8 @@ namespace DTStacks.UnityComponents.ROS.Helpers
     }
 }
 ```
+
+## Reader/Writer Module
 Since the handlers and reader/writer modules are highly dependent on their actual purpose, these have to be created individually. However, these are supposed to be simple forwarding and writing tools. Looking at this  `JointStateHander`, it only forwards information or gathers them. For which the references Reader/Writer modules (`JointStateControllers`) have a dedicated function as well:
 
 ```C#
@@ -361,5 +363,5 @@ namespace DTStacks.UnityComponents.ROS.Helpers
         }
     }
 }
-
 ```
+This is the last (or first) step for the 3-Stage-Pipeline. While any conversion between values (e.g. radians to degree) can be conducted in previous steps. In practice, it was considered handier to combine these steps with the Reader/Writer module directly. 
