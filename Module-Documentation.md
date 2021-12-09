@@ -15,6 +15,7 @@ All publishers by default (even when created using the `publisher generation too
 
 The meaning and function of all individual fields and options will be described below:
 
+***
 ### MQTT Broker Configuration
 Here all parameters which concern contacting the broker are entered.
 #### `string`  Broker Address 
@@ -24,20 +25,31 @@ Here all parameters which concern contacting the broker are entered.
 #### `bool`  Is Encrypted
 If enabled, the client will try to establish an [TSL/SSL](https://en.wikipedia.org/wiki/Transport_Layer_Security) secured connection. For this a certificate is necessary. Using this, the message is significantly more secure than an open connection if sensitive data will be transferred. More information on how to create these certificates can be obtained [here](https://betterprogramming.pub/how-to-create-ssl-certificates-for-development-861237235933)
 
+***
+
 ### Connection Parameters
 
-#### Connection Delay
-#### Timeout On Connect
-#### Auto Connect
-#### Mqtt User Name
-#### Mqtt Password
-#### Topic
-#### Auto Test
-
+#### `int`  Connection Delay (in [ms])
+Specify the delay between activating the component in unity (e.g. at the start of the program) and the establishment of the Mqtt connection
+#### `int`  Timeout On Connect (in [ms])
+The period after which the connection will be terminated if no reply from a broker is received.
+#### `bool`  Auto Connect
+Instructs the client whether to establish a connection once activated automatically. If this is not enabled, this has to be triggered from another script (e.g. a button on a GUI) to initiate the connecting process. (If nothing seems to be happening, this is a common issue)
+#### `string`  Mqtt User Name
+The user name login to access the `Broker`, if no login is required, simply leave this blank.
+#### `string`  Mqtt Password
+The corresponding login-password to access the `Broker`, if no login is required, simply leave this blank.
+#### `string`  Topic  
+The topic to which the client listens or publishes to. More information can be found in a post on [Steves-Internet-Guide](http://www.steves-internet-guide.com/understanding-mqtt-topics/). Please be aware that `wildcards` are supported but generally not recommended to use in this case.  
+#### `bool`  Auto Test
+If enabled, the client will automatically send a test message to the specified topic once a connection is established. This is meant as a unit-test for a single client to test the broker connection. Since this is a simple string, it may lead to issues for any subscribed client.
+***
 ### Publisher only
-
-#### Is Using Continous Update
-#### Update Frames
+For publishing clients, also the mode of publishing can be configured. (for subscribing clients, this is not necessary.)
+#### `bool`  Is Using Continous Update
+If enabled, the publisher will automatically keep publishing the information he has at specified intervals. If this is disabled, the publisher will operate in `One-Shot-Mode`, meaning the publishing process has to be triggered externally! (E.g. from script or a button on a GUI) 
+#### `int`   Update Frames
+The interval at which the client will publish a new message to the broker. Counted as "after every <Update Frames> Frames". 
 
 
 
