@@ -16,7 +16,7 @@ As a final step, the prepared information is applied to an object using one or m
 
 More information regarding the individual steps are provided below
 
-## Data Entry and message overrides
+## Data Entry and message overwrites
 
 For example, we create a new sample `Message` including a publisher and subscriber for it:
 
