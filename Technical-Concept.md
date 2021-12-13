@@ -4,7 +4,7 @@ In an ideal situation, only the communication module needs to be exchanged, whil
 
 # 3-Stage Pipeline
 
-Centered around the aforementioned philosophy, the 3-Stage pipeline is used (`DATA-> Subsciber -> Handler -> Writer(s)`): 
+Centered around the aforementioned philosophy, the 3-Stage pipeline is used (`DATA -> Subsciber -> Handler -> Writer(s)`): 
 
 <p align="center">
   <img src="https://github.com/fate4gle/DTStacks/blob/devel/RM_Graphics/DTStacksSubscriber.jpg" />
