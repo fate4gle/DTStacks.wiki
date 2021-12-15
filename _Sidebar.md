@@ -25,4 +25,7 @@ If anything crucial is missing, please raise an issue and it will be covered as 
    1. [Vectors and Angles in Messges](https://github.com/fate4gle/DTStacks/wiki/Reference-Frames-(ROS,-DTStacks,-Unity)#vectors-and-angles-in-messages)
    2. [Converters](https://github.com/fate4gle/DTStacks/wiki/Reference-Frames-(ROS,-DTStacks,-Unity)#converters)
 6. [Robot Operating System (ROS)](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS))
+   1. [Set up ROS for MQTT](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#setup-ros-for-mqtt)
+      2. [mqtt_bridge installation](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#mqtt_bridge-installation)
+   1. [ROS Messages](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#ros-messages)
 
