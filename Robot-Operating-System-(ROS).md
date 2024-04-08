@@ -9,9 +9,9 @@ A key advantage of `MQTT` is the easy integration of it within projects and the 
 # Setup ROS for MQTT
 [ROS](https://www.ros.org/) is a free, open-source software package that can be installed on [Linux](https://www.linux.org/) machines (or [Virtual Machines](https://www.virtualbox.org/) running [Linux](https://www.linux.org/)). It is used to control robots or robotic installations of all kinds, from drones to manipulators and automated guided vehicles.
 To get started with ROS, please download and install the latest [ROS-package](http://wiki.ros.org/ROS/Installation) by following the installation guide. 
-Once ROS is installed, proceed by installing the [ROS-Mqtt_Bridge](http://wiki.ros.org/mqtt_bridge).
+Once ROS is installed, proceed by installing the [ROS-Mqtt_Bridge](http://wiki.ros.org/mqtt_bridge)[Depriciated] or the replacement [mqtt_client](https://github.com/ika-rwth-aachen/mqtt_client) which currently requires to install the [fork](https://github.com/ahmad-ra/mqtt_client) by [ahmad-ra](https://github.com/ahmad-ra).
 
-## MQTT_Bridge Installation
+## MQTT_Bridge Installation [Depriciated]
 To install the `mqtt_bridge`, either follow the instructions below or the instructions of the [original repository](https://github.com/groove-x/mqtt_bridge/tree/master) where they are taken from.
 
 _If you want to follow the original repository, make sure to switch the branch to suit your needs. Note: Anything after `ROS Melodic` (e.g. `ROS Noetic`) is based on `Python 3`. Hence, if you are using `ROS Melodic` or any older Distro, switch the branch to `Python 2.7` as shown below:_
