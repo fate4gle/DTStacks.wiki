@@ -17,7 +17,7 @@ Choose your desired project setup and click on `Create` to instruct unity to cre
 
 You can choose to download DTStacks in multiple ways. Either by cloning the repository, download the repo as a complete .zip file or simply download the packages you desire by licking on it in the list below:
 
-* <a id="raw-url" href="https://github.com/fate4gle/DTStacks/archive/refs/tags/V1.0.zip">Complete DTStacks</a> , including all available extensions.
+* <a id="raw-url" href="https://github.com/fate4gle/DTStacks/archive/refs/tags/V1.3.1.zip">Complete DTStacks</a> , including all available extensions.
 
 _Note: This list will be extended with separate modules, once dedicated packages for specific use cases are released. (E.g. an extension for ROS, home automation, etc)._
 
