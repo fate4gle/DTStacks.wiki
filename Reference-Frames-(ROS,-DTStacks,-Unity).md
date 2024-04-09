@@ -30,7 +30,6 @@ namespace DTStacks.UnityComponents.Converters
             Vector3 unityVector3 = new Vector3(rosVector3.x, rosVector3.z, rosVector3.y);
             return unityVector3;
         }
-
         /// <summary>
         /// Right-handed Vector3 to a <c>UnityEngine.Vector3</c> (left-handed)
         /// </summary>
@@ -41,7 +40,6 @@ namespace DTStacks.UnityComponents.Converters
             Vector3 unityVector3 = new Vector3(rosVector3.x, rosVector3.z, rosVector3.y);
             return unityVector3;
         }
-
         /// <summary>
         /// Converts <c>DTStacks.DataType.Generic.Geometry.Quaternion</c> to a <c>UnityEngine.Quaternion</c>
         /// </summary>
@@ -49,7 +47,7 @@ namespace DTStacks.UnityComponents.Converters
         /// <returns name="unityQuaternion"> Quaternion as type of <c>UnityEngine.Quaternion</c></returns>
         public static Quaternion ROS2Unity(this DTStacks.DataType.Generic.Geometry.Quaternion rosQuaternion)
         {
-            Quaternion unityQuaternion = new Quaternion(rosQuaternion.x, rosQuaternion.y, rosQuaternion.z, rosQuaternion.w);
+            Quaternion unityQuaternion = new Quaternion(rosQuaternion.y, -rosQuaternion.z, -rosQuaternion.x, rosQuaternion.w);
             return unityQuaternion;
         }
     }
