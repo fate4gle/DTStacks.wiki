@@ -86,27 +86,77 @@ With the configuration completed, edit the `.launch` file of your `ROS` simulati
 This concludes the setup of `ROS` for `MQTT`!
 
 ## MQTT_Client Installation 
-To install the `mqtt_client`, either follow the instructions below or the instructions of the [original repository](https://github.com/ahmad-ra/mqtt_client) where they are taken from.
+To install the `mqtt_client`, either follow the instructions below or the instructions of the [original repository](https://github.com/ahmad-ra/mqtt_client) where they are taken from. In the future, the specific fork will (hopefully) be integrated in the main library of the mqtt_client, for now we have to manually install each component. Note: You can install the dependencies manually in your local repository but in practice it is easiest to simply install the standard mqtt_client library globally and include the modified version of it locally in your catkin workspace.
 
 Before you start make sure that install CMake 3.20 or later is installed (this is required for the necessary [FastCDR library](https://github.com/eProsima/Fast-CDR)). If not please find the installation instructions [here](https://cmake.org/download/).
 
 Once CMake is upgrade to 3.20 or later, please verify that ROS is still functional. It may happen that ROS is missing some interlinks and may needs to be reinstalled. In this case, remove ROS from your system and reinstall it. 
 With ROS functional and CMake upgraded, please install the [FastCDR library](https://github.com/eProsima/Fast-CDR) with instructions found [here](https://fast-dds.docs.eprosima.com/en/latest/installation/sources/sources_linux.html#cmake-installation). Make sure to install it globally! (It is possible to only included FastCDR locally in your catkin workspace but currently it seems to have some issues.
 
+(optional) Install the standard library of the mqtt_client:
+```
+sudo apt update
+sudo apt install ros-$ROS_DISTRO-mqtt-client
+```
+
 With both installed, build the [mqtt_client](https://github.com/ahmad-ra/mqtt_client) from source:
 
-1. download, unpack and include the mqtt_client package in your catkin_ws under **catkin_ws/src**.
+1. download, unpack and include the mqtt_client package in your catkin_ws under **catkin_ws/src**. Make sure to use the correct fork! (If you did not install the standard mqtt_client, please install the dependencies using rosdep):
+```
+# mqtt_client$
+rosdep install -r --ignore-src --from-paths .
 
-2. download, unpack and include the rosx_introspection package in your catkin_ws under **catkin_ws/src**
+# ROS
+# workspace$
+catkin build -DCMAKE_BUILD_TYPE=Release mqtt_client
 
-3. Creating a new folder within ros_introspection called "build" and opening it in a terminal
+# ROS 2
+# workspace$
+colcon build --packages-up-to mqtt_client --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+2. download, unpack and include the rosx_introspection package in your catkin_ws under **catkin_ws/src**. Make sure to use the correct fork!
+
+3. Creating a new folder within rosx_introspection called "build" 
+```
+mkdir ~/catkin_ws/src/rosx_introspection/build
+cd ~/catkin_ws/src/rosx_introspection/build
+```
 
 4. Build your project by entering `camke ../build` followed by `make`
+```
+cmake ../build
+make
+```
 
-5. Now rebuild your catkin_ws by entering `catkin_make`
+5. Now rebuild your catkin_ws by entering `catkin_make` command
+```
+cd ~/catkin_ws
+catkin_make
+```
 
+Now we have installed our mqtt_client and can proceed to the setup.
+In your local version of the mqtt_client package, open up the `params.yaml` file under
+```
+~/catkin_ws/src/mqtt_client/mqtt_client/config
+```
+In here, we can specify the topics we wish to communicate via MQTT. For `/joint_states` this yaml file can be used:
 
+```yaml
+broker:              #Broker configuration
+  host: localhost
+  port: 1883
+bridge:
+  ros2mqtt:
+    - ros_topic: /joint_states
+      mqtt_topic: ros/joint_states
+      json: true
+  mqtt2ros:
+    - mqtt_topic: mqtt/joint_states
+      ros_topic: /joint_states
+      json: true
 
+```
 
 
 
