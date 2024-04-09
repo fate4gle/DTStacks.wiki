@@ -233,68 +233,89 @@ To keep it simple, here is the relevant part of this JSON:
   ],
 ```
 
-In this case, we can observe how the "upper_arm_link" object has a position value of "-0.3385..." while all other links remain at position = 0. The designed handler (in this case a `JointStateHandler`) simply forwards to (or reads these values from) the subsequent Writer/Reader module (in this case a `JointStateController`). 
+In this case, we can observe how the "upper_arm_link" object has a position value of "-0.3385..." while all other links remain at position = 0. The designed `processor` (in this case a `JointStateProcessor`) simply forwards to (or reads these values from) the subsequent `Actuator` module (in this case a `JointStateActuator`). 
 
 ```C#
 namespace DTStacks.UnityComponents.ROS.Helpers
 {
-    public class JointStateHandler : MonoBehaviour
+    public class JointStateProcessor : Processor
     {
-        [Tooltip("The latets jointStateMsg")]
+        [Tooltip("The latest jointStateMsg")]
         public JointStateMsg jointStateMsg;
 
         [Tooltip("List of all joint state controllers found within the object tree below the robot parent.")]
-        public JointStateController[] jointStateControllers;
+        public JointStateActuator[] JointStateActuators;
+
 
         private void Start()
         {
-            jointStateMsg.SetNumberOfJoints(jointStateControllers.Length);
-            for (int i = 0; i < jointStateControllers.Length; i++)
+            jointStateMsg.SetNumberOfJoints(JointStateActuators.Length);
+            for (int i = 0; i < JointStateActuators.Length; i++)
             {
-                jointStateMsg.name[i] = jointStateControllers[i].name;
+                jointStateMsg.name[i] = JointStateActuators[i].name;
             }
         }
 
         public JointStateMsg GetJointStateMsg()
         {
-            for (int i = 0; i < jointStateControllers.Length; i++)
+            for (int i = 0; i < JointStateActuators.Length; i++)
             {
-                jointStateMsg.name[i] = jointStateControllers[i].name;
-                jointStateMsg.position[i] = jointStateControllers[i].GetJointState();
+                jointStateMsg.name[i] = JointStateActuators[i].name;
+                jointStateMsg.position[i] = JointStateActuators[i].GetJointState();
             }
             return jointStateMsg;
         }
 
         /// <summary>
-        /// Initiates all JointStateControllers to update their joint angle based on the JointStateMessage. Indicate if it is a ROS-Message.
+        /// Initiates all JointStateActuators to update their joint angle based on the JointStateMessage. Indicate if it is a ROS-Message.
         /// </summary>
-        /// <param name="jsc">List of <c>JointStateControllers</c></param>
+        /// <param name="jsa">List of <c>JointStateActuators</c></param>
         /// <param name="jsm">The <c>JointStateMessage</c> with updated paramters</param>
         /// <param name="ros">Bool indicating if it is a ros-message and additional steps have to be taken.</param>
-        public void UpdateJointStates(JointStateController[] jsc, JointStateMsg jsm, bool ros)
+        public void UpdateJointStates(JointStateActuator[] jsa, JointStateMsg jsm, bool ros)
         {
-            for (int i = 0; i < jsc.Length; i++)
+            for ( int i = 0; i < jsm.name.Length; i++)
             {
-                jsc[i].UpdateJoint(i, jsm, ros);
+                var foundJoinstStateActuator = jsa.SingleOrDefault(item => item.name == jsm.name[i]);
+                foundJoinstStateActuator.UpdateJoint(i, jsm, ros);
             }
         }
     }
 }
 ```
 
-## Reader/Writer Module
-Since the handlers and reader/writer modules are highly dependent on their actual purpose, these have to be created individually. However, these are supposed to be simple forwarding and writing tools. Looking at this  `JointStateHander`, it only forwards information or gathers them. For which the references Reader/Writer modules (`JointStateControllers`) have a dedicated function as well:
+## Actuator
+Since the handlers and reader/writer modules are highly dependent on their actual purpose, these have to be created individually. However, these are supposed to be simple forwarding and writing tools. Looking at this  `JointStateProcessor`, it only forwards information or gathers them. For which the references Actuator modules (`JointStateActuators`) have a dedicated function as well:
 
 ```C#
 namespace DTStacks.UnityComponents.ROS.Helpers
 {
     [RequireComponent(typeof(UnityEngine.HingeJoint))]
-    public class JointStateController : MonoBehaviour
+    public class JointStateActuator : Actutor
     {
-        #region Variables
-        [...]
-        #endregion
-        
+        [Tooltip("The name of the joint in the relevant data message.")]
+        public string name;
+        [Tooltip("The current angular state of the joint in radian.")]
+        public float angleInRad;
+        [Tooltip("The current angular state of the joint in degree.")]
+        public float angle;
+        [Tooltip("The current angular velocity of the joint.")]
+        public float velocity;
+        [Tooltip("The current effort.")]
+        public float effort;
+        [Tooltip("The angular offset to apply. Relevant if the used model is not in home-pose by default.")]
+        public float angleOffset;
+
+        private float targetState;
+        [Tooltip("If the robot is publishing, the joint rotation will not be manipulated with every frame.")]
+        public bool isPublishing = false;
+        private bool isConvertingNecessary;
+        [Range(1f, 0.001f)]
+        public float interpolationSpeed = 0.1f;
+
+
+        [HideInInspector]
+        public HingeJoint joint;
         /// <summary>
         /// Get the <c>UnityEngine.HingeJoint</c> at the start of the program 
         /// </summary>
@@ -302,9 +323,8 @@ namespace DTStacks.UnityComponents.ROS.Helpers
         {
             joint = this.GetComponent<HingeJoint>();
         }
-
         /// <summary>
-        /// Update the joint state at which the <c>JointStateController</c> is attached based on the index
+        /// Update the joint state at which the <c>JointStateActuator</c> is attached based on the index
         /// </summary>
         /// <param name="index">Hierachical position of the joint</param>
         /// <param name="msg"><c>JointStateMsg</c> containing the information</param>
@@ -313,12 +333,13 @@ namespace DTStacks.UnityComponents.ROS.Helpers
         {            
             name = msg.name[index];
             this.isConvertingNecessary = isConvertingNecessary;
+            //angle = UnWrapAngle(msg.position[index]);
+            angleInRad = msg.position[index];
             angle = Mathf.Rad2Deg *msg.position[index];            
             velocity = msg.velocity[index];
             effort = msg.effort[index];            
             targetState = (angle + angleOffset);
         }
-
         /// <summary>
         /// Get the current JointState based on the joint.angle and the angular Offset
         /// </summary>
@@ -329,7 +350,6 @@ namespace DTStacks.UnityComponents.ROS.Helpers
             return angle;
             //return WrapAngle(angle);
         }
-        
         public void Update()
         {
             if (!isPublishing)
@@ -348,12 +368,13 @@ namespace DTStacks.UnityComponents.ROS.Helpers
 
             if (isConvertingNecessary)
             {
-                angleV = angleV.ROS2Unity();
+                //angleV = angleV.ROS2Unity();
             }
 
             Quaternion rot = Quaternion.Lerp(this.transform.localRotation, Quaternion.Euler(-angleV), interpolationSpeed);
             this.transform.localRotation = rot;            
         }
+
 
         /// <summary>
         /// Get the current JointState based on the joint.angle and the angular Offset
