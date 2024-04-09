@@ -157,7 +157,16 @@ bridge:
       json: true
 
 ```
+To use the new setup, start the `mqtt_client` as a standalone module while you have an active robot simulation active with:
+```
+# ROS
+roslaunch mqtt_client standalone.launch
 
+# ROS 2
+ros2 launch mqtt_client standalone.launch.ros2.xml
+```
+
+If everything worked out, you will see the joint_states message being forwarded as a JSON to your MQTT broker! With this, we can use the information within Unity!
 
 
 # ROS Messages
