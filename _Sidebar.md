@@ -26,6 +26,7 @@ If anything crucial is missing, please raise an issue and it will be covered as 
    2. [Converters](https://github.com/fate4gle/DTStacks/wiki/Reference-Frames-(ROS,-DTStacks,-Unity)#converters)
 6. [Robot Operating System (ROS)](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS))
    1. [Set up ROS for MQTT](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#setup-ros-for-mqtt)
-      1. [mqtt_bridge installation](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#mqtt_bridge-installation)
+      1. [mqtt_bridge installation (Depreciated)](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#mqtt_bridge-installation)
+      2. [mqtt_client installation ](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#MQTT_Client-installation)
    1. [ROS Messages](https://github.com/fate4gle/DTStacks/wiki/Robot-Operating-System-(ROS)#ros-messages)
 
