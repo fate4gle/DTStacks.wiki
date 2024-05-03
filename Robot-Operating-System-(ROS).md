@@ -2,7 +2,7 @@
   <img src="https://github.com/fate4gle/MirrorLabs_Release/blob/v1.2.1f2/RM_Graphics/ML_Robot_Mirror.gif" />
 </p>
 
-A key advantage of `MQTT` is the easy integration of it within projects and the flexibility it therefore provides. This was a core reason for the [EIT-MirrorLabs Project](https://www.eitmanufacturing.eu/news-media/activities/mirrorlabs-creating-similar-learning-environment-for-students-all-over-europe-for-human-robot-coproduction/) to use DTStacks as an alternative to the commonly used [ROS#](https://github.com/siemens/ros-sharp) extension for Unity. Not to mention that it is also the reason for DTStacks having an elaborated [ROS](https://www.ros.org/) stack.
+A key advantage of `MQTT` is the easy integration of it within projects and the flexibility it therefore provides. This was a core reason for the [EIT-MirrorLabs Project](https://www.eitmanufacturing.eu/news-media/activities/mirrorlabs-creating-similar-learning-environment-for-students-all-over-europe-for-human-robot-coproduction/) to use an alternative to the commonly used [ROS#](https://github.com/siemens/ros-sharp) extension for Unity which started the early development of DTStacks. Not to mention that it is also the reason for DTStacks having an elaborated [ROS](https://www.ros.org/) stack.
 
 
 
